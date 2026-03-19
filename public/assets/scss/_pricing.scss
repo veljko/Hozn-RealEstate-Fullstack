@@ -1,3 +1,6 @@
+@use "variables" as *;
+@use "mixins" as *;
+
 .pricing-nav-one {
     .nav {
         border: 2px solid $color-one;

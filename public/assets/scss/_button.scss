@@ -1,3 +1,6 @@
+@use "variables" as *;
+@use "mixins" as *;
+
 // Button Style
 .btn-one {
   font-weight: 500;

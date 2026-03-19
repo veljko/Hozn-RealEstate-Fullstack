@@ -1,3 +1,6 @@
+@use "variables" as *;
+@use "mixins" as *;
+
 // Property Listing One
 .property-listing-one {
    .section-btn {

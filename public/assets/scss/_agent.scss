@@ -1,3 +1,6 @@
+@use "variables" as *;
+@use "mixins" as *;
+
 // Agent Section One
 .agent-section-one {
     &:before,&:after {

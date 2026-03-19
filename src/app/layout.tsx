@@ -1,4 +1,5 @@
 'use client'
+import "bootstrap/dist/css/bootstrap.min.css";
 import "../styles/index.scss";
 import { Provider } from "react-redux";
 import store from "@/redux/store";
@@ -33,7 +34,6 @@ export default function RootLayout({
         {/* iOS Safari */}
         <meta name="apple-mobile-web-app-status-bar-style" content="#0D1A1C" />
         <link rel="icon" href="/favicon.png" sizes="any" />
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" />
       </head>
       <body suppressHydrationWarning={true}>
         <div className="main-page-wrapper">

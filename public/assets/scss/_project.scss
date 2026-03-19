@@ -1,3 +1,6 @@
+@use "variables" as *;
+@use "mixins" as *;
+
 .isotop-gallery-wrapper.row{
     margin: 0 -25px;
 }

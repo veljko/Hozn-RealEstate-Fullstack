@@ -1,5 +1,5 @@
 "use client"
-import React, { useRef } from 'react';
+import React from 'react';
 import emailjs from '@emailjs/browser';
 import { toast } from 'react-toastify';
 import * as yup from "yup";
@@ -24,26 +24,26 @@ const ContactForm = () => {
 
    const { register, handleSubmit, reset, formState: { errors }, } = useForm<FormData>({ resolver: yupResolver(schema), });
 
-   const form = useRef<HTMLFormElement>(null);
-
    const sendEmail = (data: FormData) => {
-      if (form.current) {
-         emailjs.sendForm('service_070078r', 'template_lojvsvb', form.current, 'mtLgOuG25NnIwGeKm')
-            .then((result) => {
-               const notify = () => toast('Message sent successfully', { position: 'top-center' });
-               notify();
-               reset();
-               console.log(result.text);
-            }, (error) => {
-               console.log(error.text);
-            });
-      } else {
-         console.error("Form reference is null");
-      }
+      const templateParams: Record<string, string> = {
+         user_name: data.user_name,
+         user_email: data.user_email,
+         message: data.message,
+      };
+
+      emailjs.send('service_070078r', 'template_lojvsvb', templateParams, 'mtLgOuG25NnIwGeKm')
+         .then((result) => {
+            const notify = () => toast('Message sent successfully', { position: 'top-center' });
+            notify();
+            reset();
+            console.log(result.text);
+         }, (error) => {
+            console.log(error.text);
+         });
    };
 
    return (
-      <form ref={form} onSubmit={handleSubmit(sendEmail)}>
+      <form onSubmit={handleSubmit(sendEmail)}>
          <h3>Send Message</h3>
          <div className="messages"></div>
          <div className="row controls">

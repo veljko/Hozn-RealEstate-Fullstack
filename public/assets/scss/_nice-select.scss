@@ -1,3 +1,6 @@
+@use "variables" as *;
+@use "mixins" as *;
+
 .nice-select {
    -webkit-tap-highlight-color: transparent;
    background-color: #fff;

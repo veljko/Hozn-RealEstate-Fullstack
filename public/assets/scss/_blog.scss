@@ -1,3 +1,6 @@
+@use "variables" as *;
+@use "mixins" as *;
+
 // Filter
 .blog-filter-nav {
     .isotop-menu-wrapper {

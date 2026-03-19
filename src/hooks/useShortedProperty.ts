@@ -11,7 +11,7 @@ interface DataType {
 
 const UseShortedProperty = ({ itemsPerPage, page }: DataType) => {
 
-   let all_property = listing_data;
+   const all_property = listing_data;
 
    const { properties, setProperties } = UseProperty();
    const filteredProperties = properties.filter((item) => item.page === page);
@@ -158,7 +158,7 @@ const UseShortedProperty = ({ itemsPerPage, page }: DataType) => {
    useEffect(() => {
       let filterPrice = all_property.filter((j) => j.price >= priceValue[0] && j.price <= priceValue[1]);
       setProperties(filterPrice)
-   }, [priceValue]);
+   }, [all_property, priceValue, setProperties]);
 
    const handlePriceChange = (val: number[]) => {
       setPriceValue(val)

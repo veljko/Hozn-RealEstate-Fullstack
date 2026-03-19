@@ -1,3 +1,6 @@
+@use "variables" as *;
+@use "mixins" as *;
+
 .service-details {
     .service-post {
         .btn-line {

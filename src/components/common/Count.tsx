@@ -1,5 +1,5 @@
 "use client"
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import CountUp from "react-countup";
 import { InView } from "react-intersection-observer";
 
@@ -8,16 +8,9 @@ interface CountType {
 }
 
 const Count = ({ number }: CountType) => {
-  const [focus, setFocus] = useState<boolean>(false);
-
-  useEffect(() => {
-    const hasCountedBefore = localStorage.getItem("hasCountedBefore");
-
-    if (!hasCountedBefore) {
-      setFocus(true);
-      localStorage.setItem("hasCountedBefore", "true");
-    }
-  }, []);
+  const [focus, setFocus] = useState<boolean>(
+    typeof window !== "undefined" && localStorage.getItem("hasCountedBefore") === "true"
+  );
 
   return (
     <>
@@ -27,9 +20,10 @@ const Count = ({ number }: CountType) => {
             <span ref={countUpRef} />
             <InView
               as="span"
-              onChange={(inView: any) => {
+              onChange={(inView: boolean) => {
                 if (inView && !focus) {
                   setFocus(true);
+                  localStorage.setItem("hasCountedBefore", "true");
                 }
               }}
             ></InView>
